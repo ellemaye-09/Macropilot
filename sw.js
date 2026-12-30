@@ -1,4 +1,4 @@
-const CACHE='macropilot-v2',FILES=['./','./index.html','./calc.js','./manifest.json'];
+const CACHE='macropilot-v3',FILES=['./','./index.html','./calc.js','./manifest.json'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // network first, so uploads show up; cache is for offline use
